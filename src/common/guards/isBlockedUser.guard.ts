@@ -16,7 +16,7 @@ export class isBlockedUser implements CanActivate {
         })
         if(!user) throw new NotFoundException('user is not found')
 
-        if (user.isBlocked) throw new ForbiddenException('uzur siz  blockdasiz')
+        if (user.isBlocked) throw new ForbiddenException('you are blocked')
         return true
     }
 }

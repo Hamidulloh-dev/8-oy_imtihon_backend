@@ -32,7 +32,7 @@ export class S3Service {
             const respone = await this.s3Client.send(command)
 
             if (respone.$metadata.httpStatusCode !== 200) {
-                throw new HttpException('yukashda xatolik', 500)
+                throw new HttpException('yuklashda xatolik', 500)
             }
             const getUrlCommand = new GetObjectCommand({
                 Bucket: this.bucketName,

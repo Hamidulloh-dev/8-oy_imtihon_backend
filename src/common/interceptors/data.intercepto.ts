@@ -14,7 +14,7 @@ export class TransformInterceptor implements NestInterceptor {
         const handler = context.getHandler();
         if (this.reflector.get('isFreeResponse', handler)) return next.handle();
         return next.handle().pipe(
-            map((data) => {
+            map((data: unknown) => {
                 return {
                     "success": true,
                     "message": "Barchasi muvafaqiytli tugatildi!",

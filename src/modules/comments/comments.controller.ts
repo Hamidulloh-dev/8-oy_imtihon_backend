@@ -31,7 +31,6 @@ export class CommentsController {
     }
   }
 
-  // nega comment id nixam beryapman chunki bitta foydalanuvchi bir nechta comment yozishi mumkun va topaolmas ligi mumkun 
   @Put('/video/:videoId/comment/:commentId')
   async editComment(@Param('videoId') videoId: string, @Param('commentId') commentId: string, @Req() req: Request, @Body() data: CreateCommentDto) {
     try {

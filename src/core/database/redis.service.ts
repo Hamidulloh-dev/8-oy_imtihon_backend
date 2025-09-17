@@ -12,8 +12,8 @@ export default class RedisService {
     this.redis.on('connect', () => {
       console.log('Redis connected');
     });
-    this.redis.on('error', (err) => {
-      console.log('Redis connecting error');
+    this.redis.on('error', (err: Error) => {
+      console.log('Redis connecting error', err.message);
       this.redis.quit();
       process.exit(1);
     });

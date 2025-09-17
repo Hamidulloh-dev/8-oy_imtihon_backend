@@ -59,7 +59,7 @@ export class PlaylistService {
                 !findPlaylist ||
                 (findPlaylist.visibility !== 'PUBLIC' && findPlaylist.authorId !== userId)
             ) {
-                throw new BadRequestException("You don't have the right to get this playlist or it doesn't exist");
+                throw new BadRequestException("You dont have the right to get this playlist or it doesnt exist");
             }
             return findPlaylist
         } catch (error) {

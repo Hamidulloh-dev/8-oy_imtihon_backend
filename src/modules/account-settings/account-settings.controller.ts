@@ -21,7 +21,7 @@ export class AccountSettingsController {
       const key = `username-change-lock:${id}`
       const checkUsername = await this.redis.getKey(key)
       const getTTLKey = await this.redis.getTTLKey(key)
-      if (checkUsername === 'OK') return `siz faqat username ni 1 haftada bir marta yangilay olasiz siz ${getTTLKey} vaqtdan kegin uruning`
+      if (checkUsername === 'OK') return `usernameni 1 haftada bir marta yangilay olasiz, ${getTTLKey} vaqtdan kegin urunib koring`
       return this.accountSettingsService.updateUsername(id, body)
     } catch (error) {
       throw new BadRequestException(error)

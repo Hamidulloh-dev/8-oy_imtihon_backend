@@ -59,7 +59,7 @@ export class MovieService {
         message: 'success',
       };
     } else {
-      console.log('❗ Video juda past sifatli, convert qilish kerak emas.');
+      console.log('Video juda past sifatli, convert qilish kerak emas');
     }
   }
   async watchVideo(id: string, quality: string, range: string, res: Response) {

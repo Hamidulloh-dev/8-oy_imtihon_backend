@@ -38,13 +38,13 @@ class SmsService {
         formData.set('mobile_phone', phone_number);
         formData.set('message', `StudyHub ilovasiga kirish kodi:${otp}`);
         formData.set('from', '4546');
-        // const { status } = await axios.post(url, formData, {
-        //     headers: {
-        //         'Content-Type': 'multipart/form-data',
-        //         Authorization: `Bearer ${token}`
-        //     }
-        // })
-        // if (status !== 200) throw new InternalServerErrorException('server error')
+        const { status } = await axios.post(url, formData, {
+            headers: {
+                'Content-Type': 'multipart/form-data',
+                Authorization: `Bearer ${token}`
+            }
+        })
+        if (status !== 200) throw new InternalServerErrorException('server error')
     }
 }
 

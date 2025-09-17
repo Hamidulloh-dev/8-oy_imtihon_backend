@@ -23,11 +23,11 @@ export class SeederService implements OnModuleInit {
                 data: {
                     username: username,
                     password: hashedPassword,
-                    email: 'aziz@gmail.com',
+                    email: 'hamidulloh.fs@gmail.com',
                     role: "SUPERADMIN",
-                    phone: '998777777752',
-                    lastName: 'azizbek',
-                    firstName: 'uzgenboyev'
+                    phone: '998940468001',
+                    lastName: 'hamidulloh',
+                    firstName: 'muhammadjonov'
                 }
             })
         }

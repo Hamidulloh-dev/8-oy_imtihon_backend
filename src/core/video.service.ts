@@ -2,6 +2,8 @@ import ffprobeInstaller from '@ffprobe-installer/ffprobe';
 import { Injectable } from '@nestjs/common';
 import ffmpegPath from 'ffmpeg-static';
 import ffmpeg from 'fluent-ffmpeg';
+import { Metadata } from '@grpc/grpc-js';
+
 @Injectable()
 class VideoService {
   constructor() {
@@ -10,7 +12,7 @@ class VideoService {
   }
   getVideoResolution(videoPath: string) {
     return new Promise((resolve, reject) => {
-      ffmpeg.ffprobe(videoPath, (err, metadata) => {
+      ffmpeg.ffprobe(videoPath, (err: Error, metadata: Metadata) => {
         if (err) return reject(err);
         const videoStream = metadata.streams.find(
           (s) => s.codec_type === 'video',
@@ -30,18 +32,18 @@ class VideoService {
         const output = `${outputBasePath}/${res.height}p.mp4`;
         ffmpeg(inputPath)
           .videoCodec('libx264')
-          .size(`?x${res.height}`) // width proportional
+          .size(`?x${res.height}`)
           .outputOptions(['-preset fast', '-crf 23', '-movflags +faststart'])
           .on('end', () => {
-            console.log(`✅ ${res.height}p created.`);
+            console.log(`${res.height}p created.`);
             resolve('ok');
           })
           .on('progress', (progress) => {
             const progressMonitor = `${Math.floor(progress.percent as number)}%`;
             console.log(progressMonitor);
           })
-          .on('error', (err) => {
-            console.error(`❌ Error at ${res.height}p:`, err);
+          .on('error', (err: Error) => {
+            console.error(`Error at ${res.height}p:`, err);
             reject(err);
           })
           .save(output);

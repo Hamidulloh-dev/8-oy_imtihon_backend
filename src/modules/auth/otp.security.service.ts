@@ -43,7 +43,7 @@ class OtpSecurityService {
     if (data) {
       const ttlKey = await this.redisService.getTTLKey(key);
       throw new BadRequestException({
-        message: `You tried too much,please try again after ${Math.floor(ttlKey / 60)} minutes`,
+        message: `You tried too much, please try again after ${Math.floor(ttlKey / 60)} minutes`,
       });
     }
   }

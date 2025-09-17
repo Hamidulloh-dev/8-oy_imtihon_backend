@@ -57,14 +57,14 @@ export class CommentsService {
           id: videoId
         }
       })
-      if (!findVideo) throw new NotFoundException('video doesn`t exist or deleted the server')
+      if (!findVideo) throw new NotFoundException('video doesnt exist or deleted the server')
       const findComment = await this.db.prisma.comment.findUnique({
         where: {
           id: commentId
         }
       })
       if (!findComment) throw new NotFoundException('comment not found')
-      if (findComment.authorId !== userId) throw new ForbiddenException('you don`t have right for editing this comment')
+      if (findComment.authorId !== userId) throw new ForbiddenException('you dont have right for editing this comment')
       const editedComment = await this.db.prisma.comment.update({
         where: {
           id: commentId
@@ -85,14 +85,14 @@ export class CommentsService {
           id: videoId
         }
       })
-      if (!findVideo) throw new NotFoundException('video doesn`t exist or deleted the server')
+      if (!findVideo) throw new NotFoundException('video doesnt exist or deleted the server')
       const findComment = await this.db.prisma.comment.findUnique({
         where: {
           id: commentId
         }
       })
       if (!findComment) throw new NotFoundException('comment not found')
-      if (findComment.authorId !== userId) throw new ForbiddenException('you don`t have right for editing this comment')
+      if (findComment.authorId !== userId) throw new ForbiddenException('you dont have right for editing this comment')
       const deletedComment = await this.db.prisma.comment.delete({
         where: { id: commentId }
       })
@@ -122,7 +122,7 @@ export class CommentsService {
           id: videoId
         }
       })
-      if (!findVideo) throw new NotFoundException('video doesn`t exist or deleted the server')
+      if (!findVideo) throw new NotFoundException('video doesnt exist or deleted the server')
       if (findVideo.authorId !== userId) throw new Error('you dont have a right for delete')
       const deletedComment = await this.db.prisma.comment.delete({
         where: { id: commentId }

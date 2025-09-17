@@ -26,7 +26,7 @@ export class AuthService {
         phone: createAuthDto.phone,
       },
     });
-    if (findUser) throw new ConflictException('phone_number already exists');
+    if (findUser) throw new ConflictException('phone number already exists');
     const phoneNumber = createAuthDto.phone;
     const res = await this.otpService.sendOtp(phoneNumber);
     console.log(res);
@@ -43,7 +43,7 @@ export class AuthService {
         phone: createAuthDto.phone,
       },
     });
-    if (!findUser) throw new ConflictException('phone_number is not exists');
+    if (!findUser) throw new ConflictException('phone number is not exists');
     const phoneNumber = createAuthDto.phone;
     const res = await this.otpService.sendOtp(phoneNumber);
 
@@ -73,7 +73,7 @@ export class AuthService {
         phone: createAuthDto.phone,
       },
     });
-    if (findUser) throw new ConflictException('phone_number already exists');
+    if (findUser) throw new ConflictException('phone number already exists');
     const key = `session_token:${createAuthDto.phone}`;
     await this.otpService.checkSessionTokenUser(
       key,
@@ -94,7 +94,7 @@ export class AuthService {
         phone: loginDto.phone,
       },
     });
-    if (!findUser) throw new ConflictException('phone_number is not registered');
+    if (!findUser) throw new ConflictException('phone number is not registered');
     const key = `session_token:${loginDto.phone}`;
     await this.otpService.checkSessionTokenUser(
       key,
